@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Oleksandr Novytskyi',
-  role: 'Full-Stack Developer',
+  role: 'Full-Stack Software Developer',
   stack: ['C# / .NET', 'React'],
   location: 'Toronto, ON',
   email: 'alex22010762@gmail.com',
@@ -14,7 +14,7 @@ export const profile = {
   },
   cardSummary: {
     role: 'Junior Software Developer',
-    experience: '2 years',
+    experience: '1.5+ years',
   },
   education: {
     program: 'Computer Programming & Analysis (Co-op)',

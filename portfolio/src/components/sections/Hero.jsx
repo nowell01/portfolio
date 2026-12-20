@@ -109,7 +109,7 @@ export default function Hero() {
             {education.program} student at{' '}
             <strong>{education.school}</strong>, graduating {education.graduation}. Below are three projects that are{' '}
             <strong>live in production</strong>: a real-time .NET + React system that watches crypto prices across
-            seven exchanges, and websites I built for a bakery and a snow removal company.
+            seven exchanges, a To-Do app built on Python FastAPI and Typescript + React, and a website for a snow removal company.
           </p>
 
           <div className={styles.actions}>

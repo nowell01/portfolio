@@ -7,12 +7,12 @@ export const cexDex = {
   id: 'cex-dex',
   index: '01',
   category: 'Full-stack',
-  badge: 'Personal',
+  badge: 'Featured',
   theme: 'royal',
   title: 'CryptoScan',
   subtitle: 'Real-time price and arbitrage monitoring across 7 crypto exchanges, with AI summaries of alert activity',
   summary:
-    'A .NET 9 background service checks 21 trading pairs on 5 centralized and 2 decentralized exchanges. When the price gap passes 3%, it sends the alert to a React dashboard over SignalR and to Telegram subscribers. Every scan and alert is stored in PostgreSQL, and an AI summary turns the alert log into a short report on demand. The API ships as a Docker image to Azure Container Apps through GitHub Actions.',
+    'A .NET 10 background service checks 21 trading pairs on 5 centralized and 2 decentralized exchanges. When the price gap passes 3%, it sends the alert to a React dashboard over SignalR and to Telegram subscribers. Every scan and alert is stored in PostgreSQL, and an AI summary turns the alert log into a short report on demand. The API ships as a Docker image to Azure Container Apps through GitHub Actions.',
   links: [
     { label: 'Live', text: 'cryptoscan.tech', url: 'https://cryptoscan.tech' },
     {
@@ -33,8 +33,8 @@ export const cexDex = {
   stats: [
     { value: '7', label: 'exchanges: 5 centralized, 2 decentralized' },
     { value: '21', label: 'trading pairs checked in every cycle' },
-    { value: '5 min', label: 'polling interval, all exchanges queried in parallel' },
-    { value: '3000+', label: 'alerts logged in production since Aug 2026' },
+    { value: '181.000', label: 'price snapshots logs each month, with retention job for data older than 90 days' },
+    { value: '5000+', label: 'alerts logged in production since August 2026' },
   ],
   problem: [
     'The same coin often trades at slightly different prices on different exchanges. Checking seven exchanges by hand is too slow to catch these gaps, and on decentralized exchanges they can be large but short-lived.',
@@ -404,7 +404,7 @@ export const snowRemoval = {
     { verb: 'All content in one data file,', text: 'so prices, areas and FAQs change without touching components' },
   ],
   outcome: [
-    'I delivered a production site for a second real client, this time with routing, a map and working forms instead of a single page.',
+    'I delivered a production site for a client with routing, a map and working forms.',
     'The business runs it on its own domain with no server to maintain, and every form lands in the owner’s inbox.',
   ],
   overviewTags: ['React 19', 'React Router', 'Leaflet', 'Web3Forms', 'Vercel'],

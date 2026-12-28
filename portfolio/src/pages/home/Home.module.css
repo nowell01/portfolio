@@ -1,0 +1,210 @@
+/* ---------- Skills ---------- */
+
+.skills {
+  position: relative;
+  padding-block: var(--space-8) var(--space-9);
+  border-top: 1px solid var(--line);
+  overflow: clip;
+}
+
+.marquee {
+  --marquee-duration: 60s;
+  --marquee-gap: var(--space-7);
+  margin-bottom: var(--space-8);
+  padding-block: var(--space-5);
+  border-block: 1px solid var(--line);
+  rotate: -2deg;
+  scale: 1.04;
+  background: var(--ink);
+}
+
+.marqueeItem {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--white);
+}
+
+.marqueeItem[data-outline] {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--magenta);
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-7);
+}
+
+.group {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--ink-2), var(--black));
+  transition:
+    border-color 0.3s ease,
+    translate 0.5s var(--ease-out),
+    box-shadow 0.4s ease;
+}
+
+.group:hover {
+  border-color: rgb(255 43 209 / 0.6);
+  box-shadow: 0 30px 60px -30px var(--magenta-glow);
+}
+
+:root[data-motion='on'] .group:hover {
+  translate: 0 -6px;
+}
+
+.groupIndex {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--magenta);
+}
+
+.groupTitle {
+  font-size: var(--text-lg);
+}
+
+.items {
+  display: grid;
+}
+
+.items li {
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.items li:last-child {
+  border-bottom: 0;
+}
+
+/* ---------- Contact ---------- */
+
+.contact {
+  position: relative;
+  padding-block: var(--space-9);
+  overflow: clip;
+  isolation: isolate;
+  background: radial-gradient(ellipse 70% 60% at 50% 100%, rgb(255 43 209 / 0.3), transparent 70%), var(--black);
+}
+
+/* Rings receding into the distance, like a tunnel */
+.contactScene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  perspective: 700px;
+}
+
+.portalRing {
+  grid-area: 1 / 1;
+  width: min(90vw, 900px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 43 209 / 0.45);
+  border-radius: 50%;
+  box-shadow: 0 0 60px -10px var(--magenta-glow);
+  transform: translateY(30%) rotateX(75deg) translateZ(0);
+}
+
+.portalRing:nth-child(2) {
+  transform: translateY(30%) rotateX(75deg) translateZ(-160px) scale(0.7);
+  opacity: 0.6;
+}
+
+.portalRing:nth-child(3) {
+  transform: translateY(30%) rotateX(75deg) translateZ(-320px) scale(0.45);
+  opacity: 0.35;
+}
+
+:root[data-motion='on'] .portalRing {
+  animation: ring-pulse 6s calc(var(--n, 0) * -2s) ease-in-out infinite;
+}
+
+.portalRing:nth-child(2) {
+  --n: 1;
+}
+
+.portalRing:nth-child(3) {
+  --n: 2;
+}
+
+@keyframes ring-pulse {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.contactInner {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  text-align: center;
+}
+
+.contactTitle {
+  max-width: 18ch;
+  font-size: var(--text-3xl);
+}
+
+.contactLede {
+  max-width: 52ch;
+  font-size: var(--text-lg);
+  color: var(--muted);
+}
+
+.emailCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-6);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgb(5 5 7 / 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-deep);
+}
+
+.email {
+  font-family: var(--font-mono);
+  font-size: clamp(0.9rem, 0.7rem + 1vw, 1.3rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.email:hover {
+  color: var(--magenta);
+}
+
+.contactLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+@media (max-width: 560px) {
+  .emailCard {
+    flex-direction: column;
+    border-radius: var(--radius);
+    padding: var(--space-5);
+  }
+}

@@ -1,0 +1,372 @@
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: calc(var(--header-height) + var(--space-7)) var(--space-8);
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* ---------- Scene ---------- */
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.scene > * {
+  transition: translate 1s var(--ease-out);
+}
+
+.orbA,
+.orbB {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+}
+
+.orbA {
+  top: -12%;
+  right: -8%;
+  width: min(60vw, 760px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgb(255 43 209 / 0.55), rgb(158 0 128 / 0.25) 45%, transparent 70%);
+  translate: calc(var(--px) * -30px) calc(var(--py) * -20px);
+}
+
+.orbB {
+  bottom: 8%;
+  left: -14%;
+  width: min(44vw, 520px);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.12), transparent 65%);
+  translate: calc(var(--px) * 18px) calc(var(--py) * 12px);
+}
+
+/* A tilted ring hanging in space */
+.ring {
+  position: absolute;
+  top: 16%;
+  right: 6%;
+  width: min(42vw, 520px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 43 209 / 0.55);
+  border-radius: 50%;
+  box-shadow:
+    0 0 40px -6px var(--magenta-glow),
+    inset 0 0 40px -6px var(--magenta-glow);
+  transform: perspective(900px) rotateX(68deg) rotateZ(0deg);
+  translate: calc(var(--px) * -40px) calc(var(--py) * -24px);
+}
+
+.ring::before {
+  content: '';
+  position: absolute;
+  inset: 14%;
+  border: 1px dashed rgb(255 255 255 / 0.3);
+  border-radius: 50%;
+}
+
+:root[data-motion='on'] .ring {
+  animation: ring-spin 30s linear infinite;
+}
+
+@keyframes ring-spin {
+  to {
+    transform: perspective(900px) rotateX(68deg) rotateZ(360deg);
+  }
+}
+
+/* Perspective grid floor, streaming toward the viewer */
+.floorWrap {
+  position: absolute;
+  inset: auto -50% 0;
+  height: 48%;
+  overflow: hidden;
+  perspective: 320px;
+  perspective-origin: 50% 0;
+  mask-image: linear-gradient(to top, #000 20%, transparent 95%);
+}
+
+.floor {
+  position: absolute;
+  inset: 0 0 -120%;
+  transform-origin: 50% 0;
+  transform: rotateX(72deg);
+  background-image:
+    linear-gradient(rgb(255 43 209 / 0.55) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 43 209 / 0.55) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+:root[data-motion='on'] .floor {
+  animation: floor-stream 2.4s linear infinite;
+}
+
+@keyframes floor-stream {
+  to {
+    transform: rotateX(72deg) translateY(64px);
+  }
+}
+
+.horizon {
+  position: absolute;
+  inset: auto 0 48%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--magenta), transparent);
+  box-shadow: 0 0 30px 6px var(--magenta-glow);
+}
+
+/* ---------- Floating skill chips ---------- */
+
+.chips {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.chip {
+  --depth: 1;
+  position: absolute;
+  padding: 0.55em 1.05em;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 999px;
+  background: rgb(21 21 28 / 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: calc(0.6rem + var(--depth) * 0.12rem);
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--white);
+  opacity: calc(0.35 + var(--depth) * 0.2);
+  filter: blur(calc((3 - var(--depth)) * 0.6px));
+  box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.8);
+  translate: calc(var(--px) * var(--depth) * 14px) calc(var(--py) * var(--depth) * 10px);
+  transition: translate 0.9s var(--ease-out);
+}
+
+.chip:nth-child(1) { --depth: 3; top: 24%; right: 26%; border-color: var(--magenta); color: var(--magenta); }
+.chip:nth-child(2) { --depth: 2; top: 38%; right: 8%; }
+.chip:nth-child(3) { --depth: 1; top: 16%; right: 12%; }
+.chip:nth-child(4) { --depth: 3; top: 56%; right: 20%; border-color: var(--magenta); color: var(--magenta); }
+.chip:nth-child(5) { --depth: 1; top: 66%; right: 5%; }
+.chip:nth-child(6) { --depth: 2; top: 48%; right: 36%; }
+.chip:nth-child(7) { --depth: 1; top: 30%; right: 42%; }
+.chip:nth-child(8) { --depth: 2; top: 72%; right: 34%; }
+
+:root[data-motion='on'] .chip {
+  animation: float calc(5s + var(--i) * 0.7s) calc(var(--i) * -0.9s) ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(calc(var(--depth) * -9px));
+  }
+}
+
+@media (max-width: 899px) {
+  .chip {
+    opacity: calc(0.12 + var(--depth) * 0.08);
+  }
+}
+
+/* ---------- Content ---------- */
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgb(5 5 7 / 0.5);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--magenta);
+  box-shadow: 0 0 12px var(--magenta);
+}
+
+.dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--magenta);
+}
+
+:root[data-motion='on'] .dot::after {
+  animation: ping 2.4s var(--ease-out) infinite;
+}
+
+@keyframes ping {
+  to {
+    opacity: 0;
+    scale: 3;
+  }
+}
+
+/* The name, with two offset outline copies behind it for depth */
+.name {
+  display: grid;
+  font-size: clamp(1.9rem, 0.2rem + 8.4vw, 8rem); /* the longer word fits a 360px phone */
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.name > span {
+  position: relative;
+  z-index: 0;
+  width: fit-content;
+}
+
+.name > span:last-child {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--white);
+}
+
+.name > span::before,
+.name > span::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--magenta);
+  pointer-events: none;
+  transition: translate 0.9s var(--ease-out);
+}
+
+.name > span::before {
+  opacity: 0.85;
+  translate: calc(0.045em + var(--px) * -10px) calc(0.045em + var(--py) * -8px);
+}
+
+.name > span::after {
+  opacity: 0.4;
+  translate: calc(0.09em + var(--px) * -20px) calc(0.09em + var(--py) * -16px);
+}
+
+.role {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  color: var(--white);
+}
+
+.role > span[aria-hidden] {
+  color: var(--magenta);
+}
+
+.stack {
+  color: var(--magenta);
+}
+
+.lede {
+  max-width: 58ch;
+  font-size: var(--text-lg);
+  color: var(--muted);
+}
+
+.lede strong {
+  color: var(--white);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-7);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.meta dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+.meta dd {
+  margin-top: var(--space-1);
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .name > span:last-child {
+    margin-left: 0.5em;
+  }
+}
+
+/* ---------- Scroll: layers separate as the hero leaves ---------- */
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  :root[data-motion='on'] .content {
+    animation: hero-lift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+
+  :root[data-motion='on'] .scene {
+    animation: hero-sink linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+
+  :root[data-motion='on'] .chips {
+    animation: hero-rush linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+}
+
+@keyframes hero-lift {
+  to {
+    transform: translateY(-14vh);
+    opacity: 0.15;
+  }
+}
+
+@keyframes hero-sink {
+  to {
+    transform: translateY(18vh) scale(1.08);
+  }
+}
+
+@keyframes hero-rush {
+  to {
+    transform: translateY(-40vh) scale(1.15);
+    opacity: 0;
+  }
+}

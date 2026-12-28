@@ -1,0 +1,470 @@
+/*
+  Todo app: a productivity app turned inside out. Dotted planner paper,
+  checkboxes that tick themselves as you read, a pinned note and a board.
+*/
+.page {
+  padding-top: var(--header-height);
+  background:
+    radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.4px) 0 0 / 26px 26px,
+    var(--black);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--space-9) 0;
+}
+
+/* Shared checkbox: ticked by default */
+.check {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  overflow: visible;
+}
+
+.check rect {
+  fill: var(--magenta);
+  stroke: var(--magenta);
+  stroke-width: 2;
+}
+
+.check path {
+  fill: none;
+  stroke: var(--black);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  padding-block: var(--space-8);
+  overflow: clip;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  left: -20%;
+  bottom: -40%;
+  width: 70vw;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgb(255 43 209 / 0.18), transparent 60%);
+  pointer-events: none;
+}
+
+.heroGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.heroText {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.title {
+  font-size: clamp(2.2rem, 1rem + 4.6vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.subtitle {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.summary {
+  max-width: 60ch;
+  color: var(--muted);
+}
+
+.facts {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+.appWindow {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  aspect-ratio: 1 / 1;
+  max-height: 540px;
+  border: 1px solid var(--line-strong);
+  border-radius: 32px;
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow:
+    var(--shadow-deep),
+    0 0 100px -40px var(--magenta-glow);
+  transform: perspective(1400px) rotateY(calc(8deg + var(--px) * 5deg)) rotateX(calc(6deg + var(--py) * -4deg));
+  transition: transform 1s var(--ease-out);
+}
+
+.appBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.appTabs {
+  display: flex;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--subtle);
+}
+
+.appTabs b {
+  padding: 0 0.6em;
+  border-radius: 999px;
+  background: var(--magenta);
+  color: var(--black);
+}
+
+.appArt {
+  min-height: 0;
+}
+
+/* ---------- Stats as completed tasks ---------- */
+
+.statsSection {
+  padding-top: var(--space-6);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.stat {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ink);
+}
+
+.statCheck {
+  grid-row: span 2;
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--magenta);
+}
+
+.statLabel {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* ---------- Cover ---------- */
+
+.coverSection {
+  padding-top: var(--space-8);
+}
+
+.coverWrap {
+  max-width: 1000px;
+}
+
+.coverFrame {
+  border-radius: 24px;
+}
+
+/* ---------- Brief note + checklist ---------- */
+
+.briefGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+/* A white note pinned to the board, slightly askew */
+.note {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-7) var(--space-6) var(--space-6);
+  border-radius: 6px 6px 22px 6px;
+  background: var(--white);
+  color: #23222a;
+  box-shadow:
+    0 2px 0 rgb(0 0 0 / 0.1),
+    0 40px 80px -30px rgb(255 43 209 / 0.45),
+    0 30px 60px -20px rgb(0 0 0 / 0.8);
+  rotate: -2deg;
+  transition: rotate 0.6s var(--ease-out);
+}
+
+:root[data-motion='on'] .note:hover {
+  rotate: 0deg;
+}
+
+.pin {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--magenta-hot), var(--magenta-deep));
+  box-shadow: 0 6px 10px rgb(0 0 0 / 0.45);
+}
+
+.noteTitle {
+  font-size: var(--text-xl);
+  color: var(--black);
+}
+
+.goal {
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--magenta-deep);
+  background: rgb(255 43 209 / 0.1);
+  font-weight: 700;
+  color: var(--black);
+}
+
+.checklistWrap {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.checklist {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.checkItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--muted);
+  view-timeline: --row;
+}
+
+.checkItem strong {
+  color: var(--white);
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  :root[data-motion='on'] .checkItem .check rect {
+    animation: box-on linear both;
+    animation-timeline: --row;
+    animation-range: entry 90% cover 45%;
+  }
+
+  :root[data-motion='on'] .checkItem .check path {
+    animation: tick-on linear both;
+    animation-timeline: --row;
+    animation-range: cover 30% cover 50%;
+  }
+
+  :root[data-motion='on'] .checkItem {
+    animation: row-done linear both;
+    animation-timeline: --row;
+    animation-range: cover 30% cover 50%;
+  }
+}
+
+@keyframes box-on {
+  from {
+    fill: transparent;
+    stroke: var(--line-strong);
+  }
+  70% {
+    fill: transparent;
+    stroke: var(--line-strong);
+  }
+}
+
+@keyframes tick-on {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes row-done {
+  from {
+    border-color: var(--line);
+  }
+  to {
+    border-color: rgb(255 43 209 / 0.5);
+  }
+}
+
+/* ---------- Board ---------- */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+  margin-top: var(--space-7);
+}
+
+.column {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: rgb(12 12 17 / 0.9);
+}
+
+.column[data-tone='done'] {
+  border-color: rgb(255 43 209 / 0.45);
+  background: linear-gradient(180deg, rgb(255 43 209 / 0.1), rgb(12 12 17 / 0.9) 40%);
+}
+
+.columnTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) 0;
+  font-size: var(--text-base);
+}
+
+.count {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding-inline: var(--space-2);
+  border-radius: 999px;
+  background: var(--ink-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.column[data-tone='done'] .count {
+  background: var(--magenta);
+  color: var(--black);
+}
+
+.cards {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.card {
+  position: relative;
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--ink-2);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.03);
+  transition:
+    translate 0.4s var(--ease-out),
+    rotate 0.4s var(--ease-out),
+    border-color 0.3s ease,
+    box-shadow 0.4s ease;
+}
+
+.card strong {
+  color: var(--white);
+}
+
+.card:hover {
+  border-color: var(--magenta);
+  box-shadow: 0 24px 40px -20px rgb(0 0 0 / 0.9), 0 0 30px -12px var(--magenta-glow);
+}
+
+/* Picked up off the board */
+:root[data-motion='on'] .card:hover {
+  translate: 0 -4px;
+  rotate: -1deg;
+}
+
+/* Drag handle: two columns of dots */
+.grip {
+  position: absolute;
+  left: var(--space-3);
+  top: var(--space-4);
+  width: 6px;
+  height: 14px;
+  background: radial-gradient(circle, var(--subtle) 1px, transparent 1.5px) 0 0 / 3px 4.7px;
+}
+
+/* ---------- API + stack ---------- */
+
+.apiGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--space-7);
+}
+
+.apiCol {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+}
+
+.table {
+  background: var(--ink);
+}
+
+.stack li {
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 999px) {
+  .heroGrid,
+  .briefGrid,
+  .apiGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .appWindow {
+    transform: none;
+    max-width: 520px;
+  }
+
+  .board,
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .board,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}

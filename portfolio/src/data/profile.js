@@ -24,8 +24,7 @@ export const profile = {
 };
 
 export const navLinks = [
-  { id: 'top', label: 'Bio' },
-  { id: 'work', label: 'Projects' },
+  { id: 'work', label: 'Work' },
   { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -33,7 +32,7 @@ export const navLinks = [
 export const skillGroups = [
   {
     title: 'Backend',
-    items: ['C#', '.NET 9', 'ASP.NET Core Web API', 'Python', 'FastAPI', 'Java'],
+    items: ['C#', '.NET 10', 'ASP.NET Core Web API', 'Python', 'FastAPI', 'Java'],
   },
   {
     title: 'Frontend',
@@ -49,10 +48,10 @@ export const skillGroups = [
   },
 ];
 
-/* Shown as icon tiles in the hero; `icon` keys map to glyphs in Hero.jsx */
+/* Float in the home page hero as glass chips at different depths */
 export const coreSkills = [
   { name: 'C#', icon: 'csharp' },
-  { name: '.NET 9', icon: 'dotnet' },
+  { name: '.NET 10', icon: 'dotnet' },
   { name: 'ASP.NET Core', icon: 'api' },
   { name: 'React', icon: 'react' },
   { name: 'Python', icon: 'python' },

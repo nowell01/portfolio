@@ -1,18 +1,22 @@
 /**
- * Content for all three case studies. Components stay presentational;
- * all copy, figures and links live here.
+ * Content for all three project pages. Components stay presentational;
+ * all copy, figures and links live here. `href` is the page's URL and
+ * `slug` names its theme and its view-transition names.
  */
 
 export const cexDex = {
   id: 'cex-dex',
+  slug: 'cryptoscan',
+  href: '/projects/cryptoscan/',
   index: '01',
   category: 'Full-stack',
   badge: 'Featured',
   theme: 'royal',
   title: 'CryptoScan',
-  subtitle: 'Real-time price and arbitrage monitoring across 7 crypto exchanges, with AI summaries of alert activity',
+  subtitle:
+    'Real-time arbitrage monitoring across 10 crypto exchanges, plus an order-book liquidity watchdog with KPI alerts and weekly AI reports',
   summary:
-    'A .NET 10 background service checks 21 trading pairs on 5 centralized and 2 decentralized exchanges. When the price gap passes 3%, it sends the alert to a React dashboard over SignalR and to Telegram subscribers. Every scan and alert is stored in PostgreSQL, and an AI summary turns the alert log into a short report on demand. The API ships as a Docker image to Azure Container Apps through GitHub Actions.',
+    'A .NET 10 backend checks 24 trading pairs on 9 centralized exchanges and Hyperliquid every 30 seconds, serves them from an in-memory cache, and fires an alert when a price gap reaches 3%: live on a React dashboard over SignalR, and to Telegram subscribers. A second module, the Liquidity Watchdog, streams Gate and MEXC order books, scores watched tokens against KPI targets every second, and sends breach alerts and weekly reports with an AI summary. Everything is stored in PostgreSQL and ships to Azure Container Apps through GitHub Actions.',
   links: [
     { label: 'Live', text: 'cryptoscan.tech', url: 'https://cryptoscan.tech' },
     {
@@ -26,31 +30,92 @@ export const cexDex = {
     src: 'images/dashboard.webp',
     width: 1700,
     height: 1062,
-    alt: 'CryptoScan dashboard showing BTC, ETH, SOL and XRP price cards ranked by exchange, with an alerts sidebar on the right.',
+    alt: 'CryptoScan arbitrage dashboard: BTC, ETH, SOL and XRP cards rank all ten exchanges by price with 24h volume and spread, the AI Alert Summary bar sits above them, and an alerts sidebar lists TRX and STRK arbitrage alerts on the right.',
     caption:
-      'Live dashboard (desktop). Each pair card ranks exchanges by price and shows the spread. The sidebar lists arbitrage alerts as SignalR pushes them in.',
+      'Live dashboard (desktop), 24 pairs refreshing every 30 s. Each card ranks the ten exchanges by price and shows the spread; the sidebar lists arbitrage alerts as SignalR pushes them in.',
   },
+  /* Shown on the scrolling tape at the top of the page: real pairs, exchanges and rules from the system */
+  ticker: [
+    'BTC/USDT',
+    'ETH/USDT',
+    'SOL/USDT',
+    'HYPE/USDT',
+    'PEPE/USDT',
+    'TRX/USDT',
+    'Spread ≥ 3% → alert',
+    'Prices every 30 s',
+    '24 pairs',
+    '10 exchanges',
+    'Order books · 1 sample/s',
+    'SignalR push',
+    'Telegram notify',
+  ],
   stats: [
-    { value: '7', label: 'exchanges: 5 centralized, 2 decentralized' },
-    { value: '21', label: 'trading pairs checked in every cycle' },
-    { value: '181.000', label: 'price snapshots logs each month, with retention job for data older than 90 days' },
-    { value: '5000+', label: 'alerts logged in production since August 2026' },
+    { value: '10', label: 'exchanges: 9 centralized, plus Hyperliquid' },
+    { value: '24', label: 'trading pairs refreshed every 30 seconds' },
+    { value: '20–50 ms', label: 'price API response from the in-memory cache, down from 2–9 s' },
+    { value: '111', label: 'xUnit tests, from exchange parsing to the Watchdog, run in CI on every pull request' },
   ],
   problem: [
-    'The same coin often trades at slightly different prices on different exchanges. Checking seven exchanges by hand is too slow to catch these gaps, and on decentralized exchanges they can be large but short-lived.',
-    'I wanted one system that collects prices from every exchange, finds the gaps that matter, and alerts me right away, both in the browser and on my phone.',
+    'The same coin often trades at slightly different prices on different exchanges. Checking ten exchanges by hand is too slow to catch these gaps, and some of them close within minutes.',
+    'I wanted one system that collects prices from every exchange, finds the gaps that matter, and alerts me right away, in the browser and on my phone. Then I pointed the same pipeline at token teams: the Liquidity Watchdog checks, minute by minute, whether a token’s order books stay tight and deep enough.',
   ],
   features: [
-    { verb: 'Collects', text: 'prices from Binance, Coinbase, KuCoin, Bybit, OKX, PancakeSwap and Hyperliquid' },
-    { verb: 'Compares', text: 'every exchange pair for each coin and flags spreads above 3%' },
+    {
+      verb: 'Collects',
+      text: 'prices from Binance, Coinbase, KuCoin, Bybit, OKX, Kraken, HTX, Gate, MEXC and Hyperliquid every 30 seconds, in parallel',
+    },
+    { verb: 'Caches', text: 'the latest scan in memory, so the dashboard API answers in about 20–50 ms instead of 2–9 s' },
+    { verb: 'Compares', text: 'every exchange for each of 24 pairs and flags spreads of 3% or more' },
     { verb: 'Pushes', text: 'alerts to the dashboard over WebSockets, so there is no page refresh' },
     { verb: 'Messages', text: 'every Telegram subscriber, with a 4-minute cooldown per coin' },
-    { verb: 'Stores', text: 'every price scan and alert in PostgreSQL, served through a REST API' },
+    { verb: 'Watches', text: 'live order books for a token watchlist and opens a breach when a token misses its KPI targets' },
     { verb: 'Summarizes', text: 'alert activity from the last hour up to 14 days with an LLM, on demand' },
   ],
+  watchdog: {
+    intro: [
+      'The second module is built for token teams, whose listings depend on liquidity. It keeps live order books for a watchlist of tokens on Gate and MEXC and checks, every second, whether the market meets the targets a team would promise its exchange partners.',
+      'It started with 10 prospect tokens, seeded from a JSON watchlist; each pair can carry its own targets.',
+    ],
+    image: {
+      src: 'images/watchdog-home.webp',
+      width: 1440,
+      height: 1000,
+      alt: 'CryptoScan Liquidity Watchdog homepage: the headline "Know whether your market maker is delivering", buttons to request a pilot or view the live market dashboard, and three cards for spread, depth and uptime targets.',
+      caption:
+        'The new cryptoscan.tech homepage pitches the Watchdog to token teams, with the spread, depth and uptime targets it checks.',
+    },
+    targets: [
+      { value: '150 bps', label: 'maximum spread for a $1,000 order' },
+      { value: '$5,000', label: 'depth on each side within ±2% of the mid price' },
+      { value: '90%', label: 'minimum uptime' },
+    ],
+    steps: [
+      {
+        verb: 'Stream:',
+        text: 'WebSocket depth feeds from Gate (JSON) and MEXC (protobuf), each synced from a snapshot plus deltas, with a resync when a sequence gap appears',
+      },
+      {
+        verb: 'Sample:',
+        text: 'every watched book once a second, measuring spread at the target order size and depth inside the band; one row per pair per minute in PostgreSQL',
+      },
+      {
+        verb: 'Score:',
+        text: 'an hour is only ranked with at least 30 minutes of valid data, so gaps in my own feed never count against the token',
+      },
+      {
+        verb: 'Breach:',
+        text: 'opens after 10 failing minutes and closes after 3 healthy ones, with an alert to a private Telegram chat',
+      },
+      {
+        verb: 'Report:',
+        text: 'a weekly HTML report per token (coverage, uptime, worst hours) with an AI-written summary, previewed or sent through admin-key endpoints',
+      },
+    ],
+  },
   aiSummary: {
     intro: [
-      'After a few months the system had logged thousands of alerts, too many to read one by one. I added an AI report to the dashboard: pick a window from 1 hour to 14 days, and it explains what happened, which routes were busiest, and which alerts are probably not real opportunities.',
+      'After a few months the system had logged thousands of alerts, too many to read one by one. I added an AI report to the dashboard: pick a window from 1 hour to 14 days, and it explains what happened, which routes were busiest, and which alerts are probably not real opportunities. The weekly Watchdog reports use the same LLM client.',
     ],
     steps: [
       {
@@ -59,7 +124,7 @@ export const cexDex = {
       },
       {
         verb: 'Risk flags in code:',
-        text: 'routes are tagged before the model sees them: extreme spreads (likely bad data), perpetual vs spot prices, DEX liquidity, and gaps that never close.',
+        text: 'routes are tagged before the model sees them: extreme spreads (likely bad data), perpetual vs spot prices, DEX legs, and gaps that never close.',
       },
       {
         verb: 'Grounded prompt:',
@@ -71,7 +136,7 @@ export const cexDex = {
       },
       {
         verb: 'Cost control:',
-        text: 'each result is cached for 30 minutes, requests are limited to 2 per minute, and calls retry with timeouts and a circuit breaker.',
+        text: 'each result is cached for 30 minutes, requests are limited to 3 per minute per IP, and calls retry with timeouts and a circuit breaker.',
       },
       {
         verb: 'Swappable provider:',
@@ -81,10 +146,10 @@ export const cexDex = {
     image: {
       src: 'images/ai-summary.webp',
       width: 1440,
-      height: 450,
-      alt: 'AI Alert Summary panel marked "busy": the headline says TRX/USDT shows persistent spreads above 5% across CEX-DEX routes, followed by a paragraph, five route highlights and four risk warnings.',
+      height: 396,
+      alt: 'AI Alert Summary panel marked "busy" for a 14-day window: the headline says STRK/USDT dominates recent arbitrage alerts with spreads near 5%, followed by a paragraph, five route highlights and two warnings about perp vs spot routes.',
       caption:
-        'AI summary of the last 14 days from production data: 649 alerts reduced to a headline, five route highlights and four risk warnings.',
+        'AI summary of 14 days of production data: 9 alerts reduced to a headline, five route highlights and two risk warnings, with the model and token count underneath.',
     },
   },
   architecture: {
@@ -94,19 +159,23 @@ export const cexDex = {
       { name: 'KuCoin' },
       { name: 'Bybit' },
       { name: 'OKX' },
-      { name: 'PancakeSwap', note: 'via DexScreener', dex: true },
-      { name: 'Hyperliquid', dex: true },
+      { name: 'Kraken' },
+      { name: 'HTX' },
+      { name: 'Gate' },
+      { name: 'MEXC' },
+      { name: 'Hyperliquid', note: 'perps', dex: true },
     ],
-    fetchNote: 'IHttpClientFactory named clients · Task.WhenAll',
+    fetchNote: 'IHttpClientFactory · Task.WhenAll · one bulk ticker request for Kraken, HTX, Gate and MEXC',
     pipeline: [
-      { name: 'PriceMonitorService', detail: '.NET BackgroundService · every 5 min' },
-      { name: 'ArbitrageDetector', detail: 'spread > 3% → alert' },
+      { name: 'PriceMonitorService', detail: 'BackgroundService · every 30 s' },
+      { name: 'PriceCache', detail: 'in memory · /api/prices in 20–50 ms' },
+      { name: 'ArbitrageDetector', detail: 'every 5 min · spread ≥ 3% → alert' },
       { name: 'AlertService', detail: 'log · broadcast · notify' },
     ],
     outputs: [
-      { name: 'SignalR AlertHub', detail: '/hubs/alerts' },
+      { name: 'SignalR AlertHub', detail: '/hubs/alerts · WebSockets only' },
       { name: 'TelegramNotifier', detail: 'all /start subscribers' },
-      { name: 'PostgreSQL stores', detail: 'EF Core · prices · alerts · subscribers' },
+      { name: 'PostgreSQL', detail: 'EF Core 10 · prices · alerts · watchdog' },
       { name: 'REST API', detail: '/api/prices · /api/alerts · /api/insights' },
     ],
     clients: [
@@ -114,72 +183,87 @@ export const cexDex = {
       { name: 'Telegram bot', detail: 'webhook · /start subscribers' },
     ],
     hosting:
-      'Backend: Docker image → Azure Container Apps (Linux), deployed by GitHub Actions · Database: Azure Database for PostgreSQL · Frontend: Vercel',
+      'Backend: Docker image → Azure Container Apps (one replica), deployed by GitHub Actions after tests and an image scan · Database: Azure Database for PostgreSQL Flexible Server · Frontend: Vercel with a strict CSP',
   },
   challenges: [
     {
-      title: 'Cross-origin real-time connection',
-      text: 'Set up the CORS policy with credentials so the Vercel frontend can open a SignalR WebSocket to the Azure backend.',
+      title: 'A slow price endpoint',
+      text: 'Every dashboard request used to call every exchange and took 2–9 s. A background loop now refreshes an in-memory PriceCache every 30 s, so the endpoint answers in about 20–50 ms.',
+      code: 'PriceCache',
+    },
+    {
+      title: 'Order books that stay correct',
+      text: 'Gate and MEXC send a snapshot, then deltas. One shared synchronizer drops updates the snapshot already contains, and resyncs as soon as a sequence gap shows the book is stale.',
+    },
+    {
+      title: 'Thin and fake markets',
+      text: 'Kraken, HTX, Gate and MEXC return every ticker in one request, cached for 20 s. Quotes with under $5,000 of daily volume are ignored, after one pair traded $681 a day at 12% off every other exchange.',
+    },
+    {
+      title: 'Duplicate minutes on deploy',
+      text: 'During a deploy the old and new replicas overlap, so a minute could be saved twice, and one bad row blocked every later one. The sampler now skips minutes that are already saved, and the app runs on one replica.',
+    },
+    {
+      title: 'Database access from a singleton',
+      text: 'The stores use IDbContextFactory to create a short-lived context per operation, so background workers and singletons can use the database safely.',
+      code: 'IDbContextFactory',
     },
     {
       title: 'From JSON files to PostgreSQL',
       text: 'Replaced flat-file storage with PostgreSQL and EF Core migrations behind store interfaces, and wrote a one-time importer to move the existing history.',
     },
     {
-      title: 'Database access from a singleton',
-      text: 'The stores use IDbContextFactory to create a short-lived context per operation, so the background worker and singletons can use the database safely.',
-      code: 'IDbContextFactory',
+      title: 'From App Service to containers',
+      text: 'Containerized the API and moved it from Windows App Service to Azure Container Apps, with a GitHub Actions pipeline that tests, builds, scans, pushes and deploys on every push to main.',
     },
     {
-      title: 'From App Service to containers',
-      text: 'Containerized the API and moved it from Windows App Service to Azure Container Apps, with a GitHub Actions pipeline that builds, pushes and deploys on every push to main.',
+      title: 'Cross-origin real-time connection',
+      text: 'Set up the CORS policy with credentials so the Vercel frontend can open a SignalR WebSocket to the Azure backend.',
     },
     {
       title: 'Many Telegram subscribers',
-      text: 'Added a webhook controller that saves subscribers with INSERT … ON CONFLICT DO NOTHING, so anyone who sends /start is added exactly once and gets every alert. A cooldown per coin stops spam.',
+      text: 'A webhook controller saves subscribers with INSERT … ON CONFLICT DO NOTHING, so anyone who sends /start is added exactly once and gets every alert. A cooldown per coin stops spam.',
       code: '/start',
-    },
-    {
-      title: 'Pricing on a decentralized exchange',
-      text: 'Mapped 18 tokens to verified BSC contract addresses, used the highest-volume pool, and skipped tokens with no real liquidity.',
-    },
-    {
-      title: 'Handling failures',
-      text: 'If one exchange fails, the cycle continues with the others. Scoped services are resolved safely inside the singleton background worker.',
     },
   ],
   alertsImage: {
     src: 'images/alerts.webp',
-    width: 480,
-    height: 1260,
-    alt: 'Alert feed listing TRX/USDT arbitrage alerts with buy and sell exchanges, prices and spread percentages.',
+    width: 320,
+    height: 1245,
+    alt: 'Alert feed listing TRX, STRK and GRAM arbitrage alerts, each with the buy and sell exchange, both prices, the spread percentage and the date.',
     caption: 'Alert feed: buy/sell exchange, prices, spread %',
   },
   endpoints: [
-    { method: 'GET', path: '/api/prices', description: 'Latest prices from every exchange' },
+    { method: 'GET', path: '/api/prices', description: 'Latest prices from every exchange, cached and refreshed every 30 s' },
     { method: 'GET', path: '/api/prices/{symbol}', description: 'Prices for one trading pair' },
     { method: 'GET', path: '/api/alerts/history', description: 'Every alert logged so far' },
-    { method: 'POST', path: '/api/telegram/webhook', description: 'Adds subscribers when they send /start' },
     { method: 'GET', path: '/api/insights/summary?hours=24', description: 'AI summary of alerts in a 1 h – 14 day window' },
+    { method: 'GET', path: '/api/watchlist', description: 'Watched pairs and their KPI targets' },
+    { method: 'GET', path: '/api/watchdog/pairs/{id}/summary', description: 'KPI summary and breaches for a pair (admin key)' },
+    { method: 'POST', path: '/api/watchdog/tokens/{id}/report', description: 'Send a weekly report to the private chat (admin key)' },
+    { method: 'POST', path: '/api/telegram/webhook', description: 'Adds subscribers when they send /start (secret token)' },
     { method: 'WS', path: '/hubs/alerts', description: 'SignalR stream of new alerts' },
-    { method: 'GET', path: '/health', description: 'Health check for the container platform' },
+    { method: 'GET', path: '/health/ready', description: 'Readiness probe, checks PostgreSQL' },
   ],
-  overviewTags: ['.NET 9', 'ASP.NET Core', 'PostgreSQL', 'SignalR', 'React', 'Docker', 'Azure'],
+  overviewTags: ['.NET 10', 'ASP.NET Core', 'PostgreSQL', 'SignalR', 'WebSockets', 'React', 'Docker', 'Azure'],
   stack: [
     'C#',
-    '.NET 9',
+    '.NET 10',
     'ASP.NET Core Web API',
     'SignalR',
     'BackgroundService',
     'IHttpClientFactory',
+    'WebSocket depth feeds',
+    'Protobuf',
     'Telegram.Bot',
     'LLM API (Groq, OpenAI-compatible)',
     'IMemoryCache',
     'Rate limiting',
     'Http.Resilience',
     'PostgreSQL',
-    'Entity Framework Core 9',
+    'Entity Framework Core 10',
     'Npgsql',
+    'xUnit',
     'React 18',
     'Vite',
     '@microsoft/signalr',
@@ -196,6 +280,8 @@ export const cexDex = {
 
 export const todoApp = {
   id: 'todo-app',
+  slug: 'todo',
+  href: '/projects/todo-app/',
   index: '02',
   category: 'Full-stack',
   badge: 'Personal',
@@ -321,6 +407,8 @@ export const todoApp = {
 
 export const snowRemoval = {
   id: 'brilliant-snow',
+  slug: 'snow',
+  href: '/projects/snow-removal/',
   index: '03',
   category: 'Front-end',
   badge: 'Real client',
@@ -424,3 +512,6 @@ export const snowRemoval = {
 };
 
 export const projects = [cexDex, todoApp, snowRemoval];
+
+/** The project after `project` in the list, wrapping around to the first. */
+export const nextProject = (project) => projects[(projects.indexOf(project) + 1) % projects.length];

@@ -41,6 +41,7 @@ export default defineConfig({
         cryptoscan: page('./projects/cryptoscan/index.html'),
         todo: page('./projects/todo-app/index.html'),
         snow: page('./projects/snow-removal/index.html'),
+        music: page('./projects/mvc-music/index.html'),
       },
     },
   },

@@ -32,15 +32,18 @@ function Portal({ project, flip }) {
             <Art />
           </div>
 
-          <img
-            className={styles.shot}
-            src={asset(cover.src)}
-            width={cover.width}
-            height={cover.height}
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
+          {/* Projects without a screenshot let their artwork fill the card */}
+          {cover && (
+            <img
+              className={styles.shot}
+              src={asset(cover.src)}
+              width={cover.width}
+              height={cover.height}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          )}
 
           <div className={styles.info}>
             <p className={styles.meta}>
@@ -73,10 +76,10 @@ export default function Work() {
       <div className="container">
         <div className={`reveal ${styles.head}`}>
           <SectionTitle id="work-title" kicker="Selected work">
-            Three projects, <span className="sheen">three worlds</span>
+            Four projects, <span className="sheen">four worlds</span>
           </SectionTitle>
           <p className={styles.lede}>
-            Two full-stack systems I designed and built on my own (.NET and Python), and a website delivered to a
+            Three full-stack systems I designed and built on my own (.NET and Python), and a website delivered to a
             paying client. Each has its own page, designed around what the project is about.
           </p>
         </div>

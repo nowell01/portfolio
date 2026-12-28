@@ -1,5 +1,5 @@
 /**
- * Content for all three project pages. Components stay presentational;
+ * Content for every project page. Components stay presentational;
  * all copy, figures and links live here. `href` is the page's URL and
  * `slug` names its theme and its view-transition names.
  */
@@ -511,7 +511,172 @@ export const snowRemoval = {
   ],
 };
 
-export const projects = [cexDex, todoApp, snowRemoval];
+export const mvcMusic = {
+  id: 'mvc-music',
+  slug: 'music',
+  href: '/projects/mvc-music/',
+  index: '04',
+  category: 'Full-stack',
+  badge: 'College',
+  theme: 'royal',
+  title: 'MVC Music Collection',
+  subtitle: 'A role-based ASP.NET Core MVC app for a music studio’s musicians, albums, songs and performances',
+  summary:
+    'A server-rendered ASP.NET Core MVC app on .NET 9 that tracks a studio’s catalogue: the musicians, the instruments they play, the albums and songs they record, and the fee paid for every performance. It runs behind ASP.NET Core Identity with five roles, stores everything in SQLite through Entity Framework Core, and handles photo uploads, documents and Excel import and export.',
+  links: [
+    {
+      label: 'Code',
+      text: 'github.com/nowell01/MVC_Music',
+      url: 'https://github.com/nowell01/MVC_Music',
+    },
+  ],
+  role: 'Solo · college project at Niagara College',
+  stats: [
+    { value: '5', label: 'roles, from read-only User to Admin, each with a demo account' },
+    { value: '51', label: 'role rules on controller actions, checked by ASP.NET Core Identity' },
+    { value: '10', label: 'linked tables in the music data model, plus the Identity tables' },
+    { value: '2', label: 'Excel flows: bulk instrument import and a performance report export' },
+  ],
+  brief: [
+    'A music studio needs to know who plays what: which musicians it works with, the instruments each one plays, the albums and songs it records, and what it paid for every performance.',
+    'I built the whole app on my own as a college project, so the focus was on doing the server-side basics properly: validation, security, data integrity and the small tools staff use every day.',
+  ],
+  /* Two sides of the record: the catalogue staff work with, and the platform underneath */
+  sides: [
+    {
+      name: 'Side A · Catalogue',
+      tracks: [
+        {
+          title: 'Musicians',
+          text: 'full CRUD with validation for phone, SIN and age (at least 7), and a primary instrument plus others through a multi-select',
+          tag: 'CRUD',
+        },
+        {
+          title: 'Profile photos',
+          text: 'each upload is resized to a 500×600 WebP photo and a 75×90 thumbnail with SkiaSharp',
+          tag: 'SkiaSharp',
+        },
+        { title: 'Documents', text: 'attach several files to a musician and download them later', tag: 'Uploads' },
+        { title: 'Albums, songs and genres', text: 'a linked catalogue: genres group albums, albums hold songs', tag: 'EF Core' },
+        { title: 'Instruments', text: 'CRUD plus bulk import from an Excel sheet', tag: 'EPPlus' },
+        {
+          title: 'Performances',
+          text: 'which musician played which song, on which instrument, the fee paid and comments',
+          tag: 'Fees',
+        },
+      ],
+    },
+    {
+      name: 'Side B · Platform',
+      tracks: [
+        {
+          title: 'Performance report',
+          text: 'per-musician totals, average fee and count, exported to Excel with SUM and COUNTA formulas',
+          tag: 'Excel',
+        },
+        {
+          title: 'Search, sort and filter',
+          text: 'find musicians by name, phone, primary or other instrument; every column sorts',
+          tag: 'LINQ',
+        },
+        { title: 'Pagination', text: 'page size per screen, remembered in a cookie for 8 hours', tag: 'Cookies' },
+        {
+          title: 'Sign-in and roles',
+          text: 'ASP.NET Core Identity with five roles and a Security screen to assign them',
+          tag: 'Identity',
+        },
+        {
+          title: 'Email',
+          text: 'Identity emails sent through MailKit to a Mailtrap sandbox',
+          tag: 'MailKit',
+        },
+        {
+          title: 'Installable app',
+          text: 'a web app manifest and a service worker with an offline fallback page',
+          tag: 'PWA',
+        },
+      ],
+    },
+  ],
+  roles: {
+    names: ['User', 'Staff', 'Supervisor', 'Admin', 'Security'],
+    rows: [
+      { area: 'View musicians, albums, songs, instruments, genres', access: [1, 1, 1, 1, 1] },
+      { area: 'Create and edit musicians, albums, songs, instruments', access: [0, 1, 1, 1, 0] },
+      { area: 'View and upload musician documents', access: [0, 1, 1, 1, 0] },
+      { area: 'Performance report and Excel download', access: [0, 1, 1, 1, 0] },
+      { area: 'Manage performances and genres, delete songs', access: [0, 0, 1, 1, 0] },
+      { area: 'Delete musicians, albums, instruments, documents', access: [0, 0, 0, 1, 0] },
+      { area: 'Assign user roles', access: [0, 0, 0, 1, 1] },
+    ],
+    note: 'The seeded Admin account also holds the Security role, which is how it can assign roles.',
+  },
+  /* Relationships from the data model, drawn as patch cables between entities */
+  model: [
+    { from: 'Genre', to: 'Album', kind: 'one-to-many', label: 'categorizes' },
+    { from: 'Genre', to: 'Song', kind: 'optional', label: 'categorizes' },
+    { from: 'Album', to: 'Song', kind: 'one-to-many', label: 'contains' },
+    { from: 'Instrument', to: 'Musician', kind: 'one-to-many', label: 'primary instrument' },
+    { from: 'Musician', to: 'Play', kind: 'one-to-many', label: 'plays' },
+    { from: 'Instrument', to: 'Play', kind: 'one-to-many', label: 'played by' },
+    { from: 'Musician', to: 'Performance', kind: 'one-to-many', label: 'performs' },
+    { from: 'Song', to: 'Performance', kind: 'one-to-many', label: 'performed in' },
+    { from: 'Instrument', to: 'Performance', kind: 'one-to-many', label: 'used in' },
+    { from: 'Musician', to: 'Photo', kind: 'zero-or-one', label: 'has photo + thumbnail' },
+    { from: 'Musician', to: 'Document', kind: 'one-to-many', label: 'has' },
+  ],
+  challenges: [
+    {
+      title: 'An audit trail nobody has to remember',
+      text: 'The context overrides SaveChanges and stamps CreatedBy, CreatedOn, UpdatedBy and UpdatedOn on every IAuditable entity, using the signed-in user from IHttpContextAccessor.',
+      code: 'SaveChanges',
+    },
+    {
+      title: 'Two people editing one record',
+      text: 'Musicians, albums and songs carry a RowVersion timestamp. If someone else saved first, the edit is stopped and the user sees what changed instead of overwriting it.',
+      code: 'RowVersion',
+    },
+    {
+      title: 'Photos that do not slow the list down',
+      text: 'Uploads are decoded with SkiaSharp and stored twice: a full 500×600 WebP for the details page and a 75×90 thumbnail for lists, so a page of musicians stays light.',
+    },
+    {
+      title: 'Rules a form cannot express',
+      text: 'Attributes check phone and SIN formats; the model implements IValidatableObject for rules across fields, like a date of birth that is not in the future and an age of at least 7.',
+      code: 'IValidatableObject',
+    },
+    {
+      title: 'Excel in and out',
+      text: 'Instruments import from the first sheet of an uploaded workbook after its header is checked; the performance report exports with bold headings, totals and live SUM and COUNTA formulas.',
+    },
+    {
+      title: 'Many-to-many from a form',
+      text: 'A musician’s other instruments are a Play join table, edited through a two-list multi-select and saved by comparing the selected IDs with the current ones.',
+      code: 'Play',
+    },
+  ],
+  overviewTags: ['ASP.NET Core MVC', '.NET 9', 'EF Core', 'SQLite', 'Identity', 'Bootstrap 5'],
+  stack: [
+    'C#',
+    '.NET 9',
+    'ASP.NET Core MVC',
+    'Razor views',
+    'Entity Framework Core 9',
+    'SQLite',
+    'ASP.NET Core Identity',
+    'Role-based authorization',
+    'EPPlus',
+    'SkiaSharp',
+    'MailKit',
+    'Bootstrap 5',
+    'jQuery Validation',
+    'Service worker (PWA)',
+    'Azure App Service',
+    'Git',
+  ],
+};
+
+export const projects = [cexDex, todoApp, snowRemoval, mvcMusic];
 
 /** The project after `project` in the list, wrapping around to the first. */
 export const nextProject = (project) => projects[(projects.indexOf(project) + 1) % projects.length];

@@ -138,4 +138,35 @@ export function SnowArt({ className = '' }) {
   );
 }
 
-export const artFor = { cryptoscan: CryptoArt, todo: TodoArt, snow: SnowArt };
+/* Equalizer bar heights (percent of the strip) */
+const BARS = [38, 62, 84, 55, 72, 46, 90, 64, 40, 76, 58, 88, 50, 68, 34, 80];
+
+export function MusicArt({ className = '' }) {
+  return (
+    <div className={`${styles.art} ${styles.music} ${className}`} aria-hidden="true">
+      <div className={styles.staff} />
+      <div className={styles.deck}>
+        <div className={styles.record}>
+          <div className={styles.grooves} />
+          <div className={styles.label}>
+            <span>MVC</span>
+            <small>Music</small>
+          </div>
+          <div className={styles.sheen} />
+        </div>
+        <svg className={styles.tonearm} viewBox="0 0 120 200">
+          <circle cx="100" cy="20" r="12" />
+          <path d="M100 20 L92 120 L64 168" />
+          <rect x="52" y="160" width="22" height="14" rx="3" transform="rotate(-30 63 167)" />
+        </svg>
+      </div>
+      <div className={styles.eq}>
+        {BARS.map((h, i) => (
+          <span key={i} style={{ '--h': `${h}%`, '--i': i }} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export const artFor = { cryptoscan: CryptoArt, todo: TodoArt, snow: SnowArt, music: MusicArt };

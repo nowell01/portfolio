@@ -1,0 +1,739 @@
+/*
+  MVC Music Collection: a record shop after dark. A turntable, level meters,
+  liner notes beside an album sleeve, a two-sided tracklist, a mixing board
+  for permissions and a patch bay for the data model.
+*/
+.page {
+  padding-top: var(--header-height);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 39px, rgb(255 255 255 / 0.025) 39px 40px),
+    var(--black);
+}
+
+.section {
+  position: relative;
+  padding-block: var(--space-9) 0;
+}
+
+/* ---------- Hero: turntable ---------- */
+
+.hero {
+  position: relative;
+  padding-block: var(--space-8);
+  overflow: clip;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  right: -15%;
+  top: -30%;
+  width: 70vw;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgb(255 43 209 / 0.2), transparent 60%);
+  pointer-events: none;
+}
+
+.heroGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: var(--space-7);
+}
+
+.heroText {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.title {
+  font-size: clamp(2.2rem, 0.9rem + 4vw, 4.6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.subtitle {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.summary {
+  max-width: 60ch;
+  color: var(--muted);
+}
+
+.facts {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+}
+
+/* A deck seen slightly from above: it tilts with the pointer */
+.turntable {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  aspect-ratio: 1 / 1;
+  max-height: 560px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--ink-2), var(--black));
+  box-shadow:
+    var(--shadow-deep),
+    0 0 100px -40px var(--magenta-glow);
+  transform: perspective(1400px) rotateX(calc(10deg + var(--py) * -4deg)) rotateY(calc(-6deg + var(--px) * 5deg));
+  transition: transform 1s var(--ease-out);
+}
+
+.turntableArt {
+  min-height: 0;
+}
+
+.nowPlaying {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.nowPlaying b {
+  margin-right: var(--space-2);
+  color: var(--magenta);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.playIcon {
+  width: 10px;
+  height: 12px;
+  background: var(--magenta);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.progress {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.progress i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--magenta-deep), var(--magenta));
+  transform-origin: left;
+  transform: scaleX(0.42);
+}
+
+:root[data-motion='on'] .progress i {
+  animation: progress 24s linear infinite;
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- Stats as level meters ---------- */
+
+.statsSection {
+  padding-top: var(--space-4);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.stat {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ink);
+}
+
+.meter {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 34px;
+  margin-bottom: var(--space-2);
+}
+
+.meter i {
+  flex: 1;
+  height: var(--h);
+  border-radius: 1px;
+  background: linear-gradient(0deg, var(--magenta-deep), var(--magenta));
+  transform-origin: bottom;
+}
+
+:root[data-motion='on'] .meter i {
+  animation: level calc(0.6s + var(--i) * 45ms) calc(var(--i) * -0.17s) ease-in-out infinite alternate;
+}
+
+@keyframes level {
+  from {
+    transform: scaleY(0.35);
+  }
+}
+
+.statValue {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 1.3rem + 1.6vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* ---------- Liner notes + album sleeve ---------- */
+
+.notesGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.notesText {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.sleeveWrap {
+  width: min(78%, 400px);
+  justify-self: start;
+}
+
+.sleeveBody {
+  aspect-ratio: 1;
+}
+
+.sleeve {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  align-content: space-between;
+  padding: var(--space-6);
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.25), transparent 40%),
+    linear-gradient(135deg, var(--magenta) 0%, var(--magenta-deep) 55%, #1a0016 100%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.2),
+    0 40px 80px -30px rgb(0 0 0 / 0.95);
+  transform: translateZ(20px);
+}
+
+.sleeveTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.2rem + 3vw, 3.4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--black);
+}
+
+.sleeveFoot {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.75);
+}
+
+/* The record sits behind the sleeve and slides out to the right */
+.sleeveRecord {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 30deg, rgb(255 255 255 / 0.1), transparent 15%, rgb(255 255 255 / 0.06) 50%, transparent 65%),
+    repeating-radial-gradient(circle, rgb(255 255 255 / 0.1) 0 1px, #0b0b0f 1px 4px);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.12),
+    0 20px 50px -10px rgb(0 0 0 / 0.9),
+    0 0 50px -16px var(--magenta-glow);
+  transform: translateX(52%);
+}
+
+.sleeveLabel {
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--black) 0 8%, var(--magenta) 9%);
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  :root[data-motion='on'] .sleeveRecord {
+    animation: slide-out linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 50%;
+  }
+}
+
+@keyframes slide-out {
+  from {
+    transform: translateX(0) rotate(-120deg);
+  }
+  to {
+    transform: translateX(52%) rotate(0deg);
+  }
+}
+
+/* ---------- Tracklist ---------- */
+
+.sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+}
+
+.side {
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+}
+
+.sideName {
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--magenta);
+}
+
+.tracks {
+  display: grid;
+}
+
+.trackRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.2rem 1fr auto;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  transition: background-color 0.2s ease;
+}
+
+.trackRow:last-child {
+  border-bottom: 0;
+}
+
+.trackRow:hover {
+  background: var(--magenta-haze);
+}
+
+.trackRow strong {
+  color: var(--white);
+}
+
+.trackNo {
+  font-family: var(--font-mono);
+  color: var(--subtle);
+}
+
+/* On hover the number turns into a tiny "playing" equalizer */
+.trackPlaying {
+  position: absolute;
+  left: var(--space-2);
+  top: calc(var(--space-3) + 0.2em);
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.9em;
+}
+
+.trackPlaying i {
+  width: 3px;
+  height: 100%;
+  background: var(--magenta);
+  transform-origin: bottom;
+}
+
+.trackRow:hover .trackNo {
+  visibility: hidden;
+}
+
+.trackRow:hover .trackPlaying {
+  display: flex;
+}
+
+:root[data-motion='on'] .trackPlaying i {
+  animation: level 0.5s ease-in-out infinite alternate;
+}
+
+:root[data-motion='on'] .trackPlaying i:nth-child(2) {
+  animation-delay: -0.2s;
+}
+
+:root[data-motion='on'] .trackPlaying i:nth-child(3) {
+  animation-delay: -0.35s;
+}
+
+.trackText {
+  min-width: 0;
+}
+
+.trackTag {
+  padding: 0.1em 0.6em;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+/* ---------- Mixing board ---------- */
+
+.board {
+  margin-top: var(--space-7);
+  padding: var(--space-5);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.04), transparent 30%),
+    #0a0a0e;
+  box-shadow: var(--shadow-deep);
+}
+
+.boardScroll {
+  position: relative; /* contains the visually hidden Yes/No labels, so they scroll with the table */
+  overflow-x: auto;
+}
+
+.matrix {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-sm);
+}
+
+.matrix th,
+.matrix td {
+  padding: var(--space-3) var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.matrix tbody tr:last-child th,
+.matrix tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.matrix thead th {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--white);
+}
+
+.matrix thead th:first-child {
+  text-align: left;
+  color: var(--subtle);
+}
+
+.matrix tbody th {
+  font-weight: 500;
+  text-align: left;
+  color: var(--muted);
+}
+
+.matrix td {
+  text-align: center;
+}
+
+/* Each column header carries a knob, like a channel strip */
+.knob {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin: 0 auto var(--space-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--magenta), var(--magenta)) 50% 3px / 2px 8px no-repeat,
+    radial-gradient(circle at 35% 30%, #3a3a46, #121218);
+  box-shadow: 0 4px 8px rgb(0 0 0 / 0.6);
+}
+
+.matrix thead th:nth-child(3) .knob {
+  rotate: 40deg;
+}
+
+.matrix thead th:nth-child(4) .knob {
+  rotate: 80deg;
+}
+
+.matrix thead th:nth-child(5) .knob {
+  rotate: 135deg;
+}
+
+.matrix thead th:nth-child(6) .knob {
+  rotate: -60deg;
+}
+
+.led {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #24242c;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.7);
+}
+
+.led[data-on] {
+  background: radial-gradient(circle at 35% 35%, #fff, var(--magenta) 45%);
+  box-shadow:
+    0 0 10px var(--magenta),
+    0 0 20px -4px var(--magenta-glow);
+}
+
+.matrix tbody tr:hover th,
+.matrix tbody tr:hover td {
+  background: var(--magenta-haze);
+}
+
+.boardNote {
+  margin-top: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--subtle);
+}
+
+/* ---------- Patch bay ---------- */
+
+.patches {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-7);
+}
+
+.patch {
+  display: grid;
+  grid-template-columns: minmax(7rem, 11rem) 1fr auto 1fr minmax(7rem, 11rem);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.jack {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-align: center;
+}
+
+.jack:last-child {
+  border-color: rgb(255 43 209 / 0.5);
+}
+
+/* A cable with a signal travelling along it */
+.cable {
+  position: relative;
+  height: 2px;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--line-strong), var(--magenta));
+  border-radius: 1px;
+}
+
+.cable i {
+  position: absolute;
+  top: -2px;
+  left: -10%;
+  width: 10%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--magenta-hot);
+  box-shadow: 0 0 10px var(--magenta);
+  opacity: 0;
+}
+
+:root[data-motion='on'] .cable i {
+  animation: signal 2.4s calc(var(--i) * 0.21s) linear infinite;
+}
+
+@keyframes signal {
+  10%,
+  90% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(1100%);
+  }
+}
+
+.relation {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.relation small {
+  margin-left: var(--space-2);
+  padding: 0.1em 0.5em;
+  border-radius: 4px;
+  background: var(--magenta-haze);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--magenta-hot);
+}
+
+/* ---------- Engineering + stack ---------- */
+
+.challenges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-7);
+}
+
+.challenge {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--magenta);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.bonus {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--magenta);
+}
+
+.challengeTitle {
+  font-size: var(--text-base);
+  color: var(--white);
+}
+
+.challenge code {
+  padding: 0.05em 0.35em;
+  border-radius: 4px;
+  background: var(--magenta-haze);
+  color: var(--magenta-hot);
+}
+
+.stackBlock {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+}
+
+.stack li {
+  background: var(--ink);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 999px) {
+  .heroGrid,
+  .notesGrid,
+  .sides {
+    grid-template-columns: 1fr;
+  }
+
+  .turntable {
+    transform: none;
+    max-width: 520px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .challenges {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sleeveWrap {
+    width: min(64%, 340px);
+    margin-right: 30%;
+  }
+}
+
+@media (max-width: 700px) {
+  .patch {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .patch .cable {
+    display: none;
+  }
+
+  .relation {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .relation small {
+    display: block;
+    margin: var(--space-1) 0 0;
+  }
+
+  .challenges,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .trackRow {
+    grid-template-columns: 2rem 1fr;
+  }
+
+  .trackTag {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

@@ -46,8 +46,8 @@ export default function Hero() {
 
         <p className={styles.lede}>
           {education.program} student at <strong>{education.school}</strong>, graduating {education.graduation}. I
-          build systems end to end and ship them: three of them are <strong>live in production</strong>, and each one
-          has its own page below.
+          build systems end to end and ship them: two are <strong>live in production</strong>, and each project has its
+          own page below.
         </p>
 
         <div className={styles.actions}>

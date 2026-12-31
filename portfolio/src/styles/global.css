@@ -1,31 +1,39 @@
 /*
-  Black, white and magenta. Dark surfaces carry the site; magenta marks what
-  matters (links, numbers, the active state) and glows to give scenes depth.
-  Headings: Unbounded. Body: Manrope. Code and data: JetBrains Mono.
+  Midnight: deep navy surfaces lit by pale moonlight blue. The one warm colour,
+  --lantern, belongs to the boat on the home page.
 
   Motion rules:
   - Looping or decorative animation only runs under :root[data-motion='on'],
-    which public/motion.js sets before the first paint (off for reduced
-    motion, or after the visitor presses "Pause motion").
+    which public/motion.js sets before the first paint (off when
+    the system asks for reduced motion).
   - Scroll-driven effects are progressive: without support, or with motion
     off, every element simply rests in its final, readable state.
 */
 :root {
-  --black: #050507;
-  --ink: #0c0c11;
-  --ink-2: #15151c;
-  --ink-3: #1f1f29;
-  --line: rgb(255 255 255 / 0.1);
-  --line-strong: rgb(255 255 255 / 0.22);
-  --white: #f6f5f8;
-  --muted: #b4b2bf; /* 9:1 on black */
-  --subtle: #8a8896; /* 5.6:1 on black */
+  --black: #050916;
+  --ink: #0a1022;
+  --ink-2: #111a33;
+  --ink-3: #1a2545;
+  --line: rgb(168 197 255 / 0.13);
+  --line-strong: rgb(168 197 255 / 0.28);
+  --white: #eef3ff;
+  --muted: #aab6d3;
+  --subtle: #8290b3;
 
-  --magenta: #ff2bd1; /* 6.3:1 on black: fine for text; put black text on it, never white */
-  --magenta-hot: #ff6be0;
-  --magenta-deep: #9e0080;
-  --magenta-glow: rgb(255 43 209 / 0.45);
-  --magenta-haze: rgb(255 43 209 / 0.14);
+  /* Moonlight. Put dark text on it, never white */
+  --accent: #a8c5ff;
+  --accent-hot: #d3e2ff;
+  --accent-deep: #4a6db5;
+  --accent-glow: rgb(120 165 255 / 0.35);
+  --accent-haze: rgb(120 165 255 / 0.1);
+  --lantern: #ffc978;
+
+  /* Artwork: a stronger blue than the interface */
+  --art: #7fa8ff;
+  --art-hot: #b9d0ff;
+  --art-deep: #2a4699;
+  --art-glow: rgb(127 168 255 / 0.4);
+  --art-haze: rgb(127 168 255 / 0.14);
 
   --font-display: 'Unbounded', 'Arial Black', system-ui, sans-serif;
   --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -59,7 +67,7 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --shadow-deep: 0 2px 4px rgb(0 0 0 / 0.4), 0 24px 60px -12px rgb(0 0 0 / 0.75);
-  --glow: 0 0 0 1px rgb(255 43 209 / 0.5), 0 0 40px -6px var(--magenta-glow);
+  --glow: 0 0 0 1px rgb(168 197 255 / 0.45), 0 0 40px -6px var(--accent-glow);
 
   /* Pointer position (-1 … 1), overridden where usePointer tracks an element */
   --px: 0;
@@ -167,12 +175,12 @@ code {
 }
 
 ::selection {
-  background: var(--magenta);
+  background: var(--accent);
   color: var(--black);
 }
 
 :focus-visible {
-  outline: 2px solid var(--magenta);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -216,7 +224,7 @@ section[tabindex='-1']:focus {
   z-index: 200;
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-sm);
-  background: var(--magenta);
+  background: var(--accent);
   color: var(--black);
   font-weight: 700;
   text-decoration: none;
@@ -236,7 +244,7 @@ section[tabindex='-1']:focus {
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--magenta);
+  color: var(--muted);
 }
 
 .kicker::before {
@@ -246,9 +254,9 @@ section[tabindex='-1']:focus {
   background: currentColor;
 }
 
-/* Text with a magenta-to-white sheen */
+/* Text with a moonlit sheen passing through it */
 .sheen {
-  background: linear-gradient(100deg, var(--white) 20%, var(--magenta-hot) 55%, var(--white) 85%);
+  background: linear-gradient(100deg, var(--white) 20%, var(--art) 55%, var(--white) 85%);
   background-size: 200% 100%;
   background-clip: text;
   -webkit-background-clip: text;
@@ -297,7 +305,7 @@ section[tabindex='-1']:focus {
 }
 
 .btn:hover {
-  border-color: var(--magenta);
+  border-color: var(--accent);
   box-shadow: var(--glow);
 }
 
@@ -306,13 +314,13 @@ section[tabindex='-1']:focus {
 }
 
 .btn-primary {
-  border-color: var(--magenta);
-  background: var(--magenta);
+  border-color: var(--accent);
+  background: var(--accent);
   color: var(--black);
 }
 
 .btn-primary:hover {
-  background: var(--magenta-hot);
+  background: var(--accent-hot);
 }
 
 .btn .arrow {
@@ -391,7 +399,7 @@ section[tabindex='-1']:focus {
   }
 }
 
-/* ---------- Marquee (looping, so it pauses with the motion toggle) ---------- */
+/* ---------- Marquee (looping, so it stops with reduced motion) ---------- */
 
 .marquee {
   display: flex;
@@ -410,7 +418,7 @@ section[tabindex='-1']:focus {
   animation: marquee var(--marquee-duration, 40s) linear infinite;
 }
 
-/* With motion paused the copy is not needed: the first track wraps instead */
+/* With reduced motion the copy is not needed: the first track wraps instead */
 :root:not([data-motion='on']) .marquee {
   mask-image: none;
 }
@@ -424,7 +432,7 @@ section[tabindex='-1']:focus {
   display: none;
 }
 
-/* A decorative marquee (its content is repeated elsewhere) stays one clipped row when paused */
+/* A decorative marquee (its content is repeated elsewhere) stays one clipped row with reduced motion */
 :root:not([data-motion='on']) .marquee-decor .marquee-track {
   flex-wrap: nowrap;
   flex-shrink: 0;

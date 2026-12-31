@@ -212,7 +212,7 @@ function Architecture() {
 
         <figure className={`reveal ${styles.diagram}`}>
           <figcaption className="visually-hidden">
-            Prices from ten exchanges flow into PriceMonitorService every 30 seconds and are kept in PriceCache. Every
+            Prices from ten exchanges flow into PriceMonitorService every 15 seconds and are kept in PriceCache. Every
             5 minutes ArbitrageDetector checks them and AlertService feeds the SignalR hub, Telegram notifier,
             PostgreSQL storage and REST API. The React dashboard and Telegram bot consume them.
           </figcaption>
@@ -346,7 +346,7 @@ function AiSummary() {
   return (
     <section className={styles.section} aria-labelledby="ai-title">
       <div className="container">
-        <SectionTitle id="ai-title" kicker="New · AI alert summary">
+        <SectionTitle id="ai-title" kicker="AI alert summary">
           Thousands of alerts, <span className="sheen">one report</span>
         </SectionTitle>
 

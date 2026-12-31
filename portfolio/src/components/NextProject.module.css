@@ -26,7 +26,7 @@
 
 .portal:hover .body,
 .portal:focus-visible .body {
-  border-color: var(--magenta);
+  border-color: var(--accent);
   box-shadow: var(--shadow-deep), var(--glow);
 }
 
@@ -52,7 +52,7 @@
   font-size: var(--text-xs);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--magenta);
+  color: var(--accent);
 }
 
 .title {
@@ -71,7 +71,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   font-weight: 700;
-  color: var(--magenta);
+  color: var(--accent);
 }
 
 .arrow {
@@ -97,7 +97,7 @@
 }
 
 .back a:hover {
-  color: var(--magenta);
+  color: var(--accent);
 }
 
 @media (max-width: 760px) {

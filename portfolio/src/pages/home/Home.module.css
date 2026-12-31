@@ -28,7 +28,7 @@
 
 .marqueeItem[data-outline] {
   color: transparent;
-  -webkit-text-stroke: 1px var(--magenta);
+  -webkit-text-stroke: 1px var(--accent);
 }
 
 .groups {
@@ -54,8 +54,8 @@
 }
 
 .group:hover {
-  border-color: rgb(255 43 209 / 0.6);
-  box-shadow: 0 30px 60px -30px var(--magenta-glow);
+  border-color: rgb(255 255 255 / 0.36);
+  box-shadow: 0 30px 60px -30px var(--accent-glow);
 }
 
 :root[data-motion='on'] .group:hover {
@@ -68,7 +68,7 @@
   font-weight: 800;
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1px var(--magenta);
+  -webkit-text-stroke: 1px var(--accent);
 }
 
 .groupTitle {
@@ -96,7 +96,7 @@
   padding-block: var(--space-9);
   overflow: clip;
   isolation: isolate;
-  background: radial-gradient(ellipse 70% 60% at 50% 100%, rgb(255 43 209 / 0.3), transparent 70%), var(--black);
+  background: radial-gradient(ellipse 70% 60% at 50% 100%, rgb(120 165 255 / 0.28), transparent 70%), var(--black);
 }
 
 /* Rings receding into the distance, like a tunnel */
@@ -113,9 +113,9 @@
   grid-area: 1 / 1;
   width: min(90vw, 900px);
   aspect-ratio: 1;
-  border: 1px solid rgb(255 43 209 / 0.45);
+  border: 1px solid rgb(255 255 255 / 0.27);
   border-radius: 50%;
-  box-shadow: 0 0 60px -10px var(--magenta-glow);
+  box-shadow: 0 0 60px -10px var(--accent-glow);
   transform: translateY(30%) rotateX(75deg) translateZ(0);
 }
 
@@ -175,7 +175,7 @@
   padding: var(--space-4) var(--space-4) var(--space-4) var(--space-6);
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: rgb(5 5 7 / 0.7);
+  background: rgb(5 9 22 / 0.7);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: var(--shadow-deep);
@@ -191,7 +191,8 @@
 }
 
 .email:hover {
-  color: var(--magenta);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
 .contactLinks {

@@ -21,6 +21,10 @@ export const profile = {
     school: 'Niagara College',
     graduation: 'December 2026',
   },
+  currentJob: {
+    title: 'Junior Software Developer',
+    company: 'Avantune'
+  }
 };
 
 export const navLinks = [
@@ -46,16 +50,4 @@ export const skillGroups = [
     title: 'Tools/Tests',
     items: ['Git/GitHub', 'GitHub Actions', 'xUnit', 'MCTests', 'pytest', 'Telegram Bot API', 'Postman'],
   },
-];
-
-/* Float in the home page hero as glass chips at different depths */
-export const coreSkills = [
-  { name: 'C#', icon: 'csharp' },
-  { name: '.NET 10', icon: 'dotnet' },
-  { name: 'ASP.NET Core', icon: 'api' },
-  { name: 'React', icon: 'react' },
-  { name: 'Python', icon: 'python' },
-  { name: 'Azure', icon: 'cloud' },
-  { name: 'SQL / NoSQL', icon: 'database' },
-  { name: 'Docker', icon: 'container' },
 ];

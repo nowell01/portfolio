@@ -59,8 +59,8 @@
   top: 0.62em;
   width: 8px;
   height: 8px;
-  background: var(--magenta);
-  box-shadow: 0 0 10px var(--magenta-glow);
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
   rotate: 45deg;
 }
 
@@ -123,7 +123,7 @@
 }
 
 .table tbody tr:hover {
-  background: var(--magenta-haze);
+  background: var(--accent-haze);
 }
 
 .method {
@@ -146,12 +146,12 @@
 .method[data-method='POST'],
 .method[data-method='PUT'],
 .method[data-method='WS'] {
-  color: var(--magenta);
+  color: var(--accent);
 }
 
 .method[data-method='DELETE'] {
-  border-color: var(--magenta);
-  background: var(--magenta);
+  border-color: var(--accent);
+  background: var(--accent);
   color: var(--black);
 }
 
@@ -176,12 +176,12 @@
 
 .facts a {
   color: var(--white);
-  text-decoration-color: var(--magenta);
+  text-decoration-color: var(--accent);
   transition: color 0.2s ease;
 }
 
 .facts a:hover {
-  color: var(--magenta);
+  text-decoration-thickness: 3px;
 }
 
 .sectionTitle {

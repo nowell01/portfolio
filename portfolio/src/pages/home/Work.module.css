@@ -2,7 +2,7 @@
   position: relative;
   padding-block: var(--space-9);
   background:
-    radial-gradient(ellipse 60% 40% at 50% 0%, var(--magenta-haze), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 0%, var(--accent-haze), transparent 70%),
     var(--black);
 }
 
@@ -62,7 +62,7 @@
 
 .portal:hover .card,
 .portal:focus-visible .card {
-  border-color: var(--magenta);
+  border-color: var(--accent);
   box-shadow: var(--shadow-deep), var(--glow);
 }
 
@@ -90,7 +90,7 @@
   border-radius: 12px;
   box-shadow:
     0 30px 60px -20px rgb(0 0 0 / 0.9),
-    0 0 50px -20px var(--magenta-glow);
+    0 0 50px -20px var(--accent-glow);
   transform: translateZ(70px) rotateX(6deg);
   transition: transform 0.8s var(--ease-out);
 }
@@ -126,14 +126,14 @@
   font-weight: 800;
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1px var(--magenta);
+  -webkit-text-stroke: 1px var(--accent);
 }
 
 .badge {
   padding: 0.2em 0.7em;
-  border: 1px solid var(--magenta);
+  border: 1px solid var(--accent);
   border-radius: 999px;
-  color: var(--magenta);
+  color: var(--accent);
 }
 
 .title {
@@ -146,7 +146,7 @@
 }
 
 .tags li {
-  background: rgb(5 5 7 / 0.6);
+  background: rgb(5 9 22 / 0.6);
 }
 
 .enter {
@@ -156,12 +156,12 @@
   width: fit-content;
   margin-top: var(--space-2);
   padding: var(--space-3) var(--space-5);
-  border: 1px solid var(--magenta);
+  border: 1px solid var(--accent);
   border-radius: 999px;
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   font-weight: 700;
-  color: var(--magenta);
+  color: var(--accent);
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
@@ -169,7 +169,7 @@
 
 .portal:hover .enter,
 .portal:focus-visible .enter {
-  background: var(--magenta);
+  background: var(--accent);
   color: var(--black);
 }
 

@@ -16,7 +16,7 @@ export const cexDex = {
   subtitle:
     'Real-time arbitrage monitoring across 10 crypto exchanges, plus an order-book liquidity watchdog with KPI alerts and weekly AI reports',
   summary:
-    'A .NET 10 backend checks 24 trading pairs on 9 centralized exchanges and Hyperliquid every 30 seconds, serves them from an in-memory cache, and fires an alert when a price gap reaches 3%: live on a React dashboard over SignalR, and to Telegram subscribers. A second module, the Liquidity Watchdog, streams Gate and MEXC order books, scores watched tokens against KPI targets every second, and sends breach alerts and weekly reports with an AI summary. Everything is stored in PostgreSQL and ships to Azure Container Apps through GitHub Actions.',
+    'A .NET 10 backend checks 24 trading pairs on 9 centralized exchanges and Hyperliquid every 15 seconds, serves them from an in-memory cache, and fires an alert when a price gap between liquid markets reaches 3%: live on a React dashboard over SignalR, and to Telegram subscribers. A second module, the Liquidity Watchdog, streams Gate and MEXC order books, scores watched tokens against KPI targets every second, and sends breach alerts and weekly reports with an AI summary. Everything is stored in PostgreSQL and ships to Azure Container Apps through GitHub Actions.',
   links: [
     { label: 'Live', text: 'cryptoscan.tech', url: 'https://cryptoscan.tech' },
     {
@@ -32,7 +32,7 @@ export const cexDex = {
     height: 1062,
     alt: 'CryptoScan arbitrage dashboard: BTC, ETH, SOL and XRP cards rank all ten exchanges by price with 24h volume and spread, the AI Alert Summary bar sits above them, and an alerts sidebar lists TRX and STRK arbitrage alerts on the right.',
     caption:
-      'Live dashboard (desktop), 24 pairs refreshing every 30 s. Each card ranks the ten exchanges by price and shows the spread; the sidebar lists arbitrage alerts as SignalR pushes them in.',
+      'Live dashboard (desktop), 24 pairs across ten exchanges. Each card ranks the ten exchanges by price and shows the spread; the sidebar lists arbitrage alerts as SignalR pushes them in.',
   },
   /* Shown on the scrolling tape at the top of the page: real pairs, exchanges and rules from the system */
   ticker: [
@@ -43,7 +43,8 @@ export const cexDex = {
     'PEPE/USDT',
     'TRX/USDT',
     'Spread ≥ 3% → alert',
-    'Prices every 30 s',
+    'Prices every 15 s',
+    'Volume ≥ $50k to alert',
     '24 pairs',
     '10 exchanges',
     'Order books · 1 sample/s',
@@ -52,9 +53,9 @@ export const cexDex = {
   ],
   stats: [
     { value: '10', label: 'exchanges: 9 centralized, plus Hyperliquid' },
-    { value: '24', label: 'trading pairs refreshed every 30 seconds' },
+    { value: '24', label: 'trading pairs refreshed every 15 seconds' },
     { value: '20–50 ms', label: 'price API response from the in-memory cache, down from 2–9 s' },
-    { value: '111', label: 'xUnit tests, from exchange parsing to the Watchdog, run in CI on every pull request' },
+    { value: '138', label: 'xUnit tests, from exchange parsing to the Watchdog, run in CI on every pull request' },
   ],
   problem: [
     'The same coin often trades at slightly different prices on different exchanges. Checking ten exchanges by hand is too slow to catch these gaps, and some of them close within minutes.',
@@ -63,10 +64,10 @@ export const cexDex = {
   features: [
     {
       verb: 'Collects',
-      text: 'prices from Binance, Coinbase, KuCoin, Bybit, OKX, Kraken, HTX, Gate, MEXC and Hyperliquid every 30 seconds, in parallel',
+      text: 'prices from Binance, Coinbase, KuCoin, Bybit, OKX, Kraken, HTX, Gate, MEXC and Hyperliquid every 15 seconds, in parallel',
     },
     { verb: 'Caches', text: 'the latest scan in memory, so the dashboard API answers in about 20–50 ms instead of 2–9 s' },
-    { verb: 'Compares', text: 'every exchange for each of 24 pairs and flags spreads of 3% or more' },
+    { verb: 'Compares', text: 'every exchange for each of 24 pairs and flags spreads of 3% or more, counting only markets with at least $50,000 of daily volume' },
     { verb: 'Pushes', text: 'alerts to the dashboard over WebSockets, so there is no page refresh' },
     { verb: 'Messages', text: 'every Telegram subscriber, with a 4-minute cooldown per coin' },
     { verb: 'Watches', text: 'live order books for a token watchlist and opens a breach when a token misses its KPI targets' },
@@ -81,9 +82,9 @@ export const cexDex = {
       src: 'images/watchdog-home.webp',
       width: 1440,
       height: 1000,
-      alt: 'CryptoScan Liquidity Watchdog homepage: the headline "Know whether your market maker is delivering", buttons to request a pilot or view the live market dashboard, and three cards for spread, depth and uptime targets.',
+      alt: 'CryptoScan Liquidity Watchdog homepage: the headline "Know whether your market maker is delivering" with buttons to request a pilot or view the live market dashboard, next to a purple watchdog looking over a simulated trading terminal with an order book, a spread chart, recent trades and spread, depth and uptime readings.',
       caption:
-        'The new cryptoscan.tech homepage pitches the Watchdog to token teams, with the spread, depth and uptime targets it checks.',
+        'The redesigned cryptoscan.tech homepage pitches the Watchdog to token teams: a simulated order book shows the spread, depth and uptime targets it checks, and scrolling walks through how it works.',
     },
     targets: [
       { value: '150 bps', label: 'maximum spread for a $1,000 order' },
@@ -109,7 +110,7 @@ export const cexDex = {
       },
       {
         verb: 'Report:',
-        text: 'a weekly HTML report per token (coverage, uptime, worst hours) with an AI-written summary, previewed or sent through admin-key endpoints',
+        text: 'a weekly HTML report per token (time out of target, breaches, worst hours) goes to a private Telegram chat. Code writes the findings; the AI adds one sentence, and is rejected if it uses a number that is not in the data',
       },
     ],
   },
@@ -124,7 +125,7 @@ export const cexDex = {
       },
       {
         verb: 'Risk flags in code:',
-        text: 'routes are tagged before the model sees them: extreme spreads (likely bad data), perpetual vs spot prices, DEX legs, and gaps that never close.',
+        text: 'routes are tagged before the model sees them: extreme spreads (likely bad data), perpetual vs spot prices, and gaps that never close.',
       },
       {
         verb: 'Grounded prompt:',
@@ -167,9 +168,9 @@ export const cexDex = {
     ],
     fetchNote: 'IHttpClientFactory · Task.WhenAll · one bulk ticker request for Kraken, HTX, Gate and MEXC',
     pipeline: [
-      { name: 'PriceMonitorService', detail: 'BackgroundService · every 30 s' },
+      { name: 'PriceMonitorService', detail: 'BackgroundService · every 15 s' },
       { name: 'PriceCache', detail: 'in memory · /api/prices in 20–50 ms' },
-      { name: 'ArbitrageDetector', detail: 'every 5 min · spread ≥ 3% → alert' },
+      { name: 'ArbitrageDetector', detail: 'every 5 min · spread ≥ 3%, volume ≥ $50k → alert' },
       { name: 'AlertService', detail: 'log · broadcast · notify' },
     ],
     outputs: [
@@ -188,7 +189,7 @@ export const cexDex = {
   challenges: [
     {
       title: 'A slow price endpoint',
-      text: 'Every dashboard request used to call every exchange and took 2–9 s. A background loop now refreshes an in-memory PriceCache every 30 s, so the endpoint answers in about 20–50 ms.',
+      text: 'Every dashboard request used to call every exchange and took 2–9 s. A background loop now refreshes an in-memory PriceCache every 15 s, so the endpoint answers in about 20–50 ms.',
       code: 'PriceCache',
     },
     {
@@ -197,7 +198,7 @@ export const cexDex = {
     },
     {
       title: 'Thin and fake markets',
-      text: 'Kraken, HTX, Gate and MEXC return every ticker in one request, cached for 20 s. Quotes with under $5,000 of daily volume are ignored, after one pair traded $681 a day at 12% off every other exchange.',
+      text: 'On HTX, STRK trades about $9,000 a day at over 20% below the other nine exchanges, and it set off false alerts. The detector now recomputes each spread from exchanges with at least $50,000 of daily volume, so a dead market can neither trigger an alert nor hide a real one. Its price still shows on the dashboard.',
     },
     {
       title: 'Duplicate minutes on deploy',
@@ -234,11 +235,11 @@ export const cexDex = {
     caption: 'Alert feed: buy/sell exchange, prices, spread %',
   },
   endpoints: [
-    { method: 'GET', path: '/api/prices', description: 'Latest prices from every exchange, cached and refreshed every 30 s' },
+    { method: 'GET', path: '/api/prices', description: 'Latest prices from every exchange, cached and refreshed every 15 s' },
     { method: 'GET', path: '/api/prices/{symbol}', description: 'Prices for one trading pair' },
-    { method: 'GET', path: '/api/alerts/history', description: 'Every alert logged so far' },
+    { method: 'GET', path: '/api/alerts/history', description: 'Logged alerts, newest first (200 by default)' },
     { method: 'GET', path: '/api/insights/summary?hours=24', description: 'AI summary of alerts in a 1 h – 14 day window' },
-    { method: 'GET', path: '/api/watchlist', description: 'Watched pairs and their KPI targets' },
+    { method: 'GET', path: '/api/watchdog/health', description: 'Order-book feed health and last-hour coverage per pair (admin key)' },
     { method: 'GET', path: '/api/watchdog/pairs/{id}/summary', description: 'KPI summary and breaches for a pair (admin key)' },
     { method: 'POST', path: '/api/watchdog/tokens/{id}/report', description: 'Send a weekly report to the private chat (admin key)' },
     { method: 'POST', path: '/api/telegram/webhook', description: 'Adds subscribers when they send /start (secret token)' },
@@ -266,6 +267,7 @@ export const cexDex = {
     'xUnit',
     'React 18',
     'Vite',
+    'Motion',
     '@microsoft/signalr',
     'Docker',
     'Azure Container Apps',

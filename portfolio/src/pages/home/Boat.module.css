@@ -1,0 +1,187 @@
+/* Covers the hero without blocking it; only the boat takes clicks */
+.sea {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.boat {
+  --size: clamp(76px, 7vw, 104px);
+  --at: 61; /* percent of the hero's width */
+
+  position: absolute;
+  left: 0;
+  top: calc(var(--horizon) + 4.5%); /* the waterline */
+  width: var(--size);
+  translate: calc(var(--at) * 1cqw - 50%) -100%;
+}
+
+.boat[data-stop='1'] {
+  --at: 69;
+}
+
+.boat[data-stop='2'] {
+  --at: 75;
+}
+
+.boat[data-stop='3'] {
+  --at: 81;
+}
+
+.boat[data-stop='4'] {
+  --at: 87;
+}
+
+:root[data-motion='on'] .boat {
+  transition: translate 2.6s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:focus-visible {
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+.shape,
+.reflection {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.shape {
+  position: relative;
+  transform-origin: 50% 95%;
+  filter: drop-shadow(0 0 10px rgb(168 197 255 / 0.25));
+  transition: filter 0.4s ease;
+}
+
+.button:hover .shape,
+.button:focus-visible .shape {
+  filter: drop-shadow(0 0 16px rgb(200 218 255 / 0.65));
+}
+
+/* On the way back the boat faces the other way */
+.boat[data-homeward='true'] .button {
+  scale: -1 1;
+}
+
+.reflection {
+  position: absolute;
+  top: 96%;
+  left: 0;
+  transform: scaleY(-0.55);
+  transform-origin: 50% 0;
+  translate: 0 55%;
+  opacity: 0.3;
+  filter: blur(1.5px);
+  mask-image: linear-gradient(to top, #000 10%, transparent 75%);
+}
+
+:root[data-motion='on'] .shape {
+  animation: bob 5.5s ease-in-out infinite;
+}
+
+:root[data-motion='on'] .reflection {
+  animation: shimmer 5.5s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(1px) rotate(-1.8deg);
+  }
+  50% {
+    transform: translateY(-2px) rotate(2deg);
+  }
+}
+
+@keyframes shimmer {
+  50% {
+    opacity: 0.18;
+  }
+}
+
+.lantern {
+  fill: #6b5a48;
+  transition: fill 0.6s ease;
+}
+
+.boat[data-lit='true'] .lantern,
+.button:hover .lantern,
+.button:focus-visible .lantern {
+  fill: var(--lantern);
+  filter: drop-shadow(0 0 4px var(--lantern)) drop-shadow(0 0 12px var(--lantern));
+}
+
+.hint {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 50%;
+  translate: -50% 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--white);
+  text-shadow: 0 0 8px var(--black), 0 0 3px var(--black);
+}
+
+@media (max-width: 767px) {
+  .boat {
+    --size: 54px;
+    --at: 36;
+
+    top: calc(var(--horizon) + 2.6%);
+  }
+
+  .boat[data-stop='1'] {
+    --at: 46;
+  }
+
+  .boat[data-stop='2'] {
+    --at: 54;
+  }
+
+  .boat[data-stop='3'] {
+    --at: 62;
+  }
+
+  .boat[data-stop='4'] {
+    --at: 70;
+  }
+
+  .hint {
+    top: calc(50% - 0.5rem);
+    left: calc(100% + 0.5rem);
+    translate: none;
+  }
+}
+
+/* Moves with the scene as the hero scrolls away */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  :root[data-motion='on'] .sea {
+    animation: boat-sink linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+}
+
+@keyframes boat-sink {
+  to {
+    transform: translateY(12vh);
+  }
+}

@@ -5,7 +5,7 @@
   height: var(--header-height);
   view-transition-name: site-header;
   border-bottom: 1px solid var(--line);
-  background: rgb(5 5 7 / 0.84);
+  background: rgb(5 9 22 / 0.84);
   backdrop-filter: blur(18px) saturate(1.4);
   -webkit-backdrop-filter: blur(18px) saturate(1.4);
 }
@@ -34,12 +34,12 @@
   place-items: center;
   width: 38px;
   height: 38px;
-  border: 1.5px solid var(--magenta);
+  border: 1.5px solid var(--accent);
   border-radius: 10px;
-  color: var(--magenta);
+  color: var(--accent);
   font-size: 0.8rem;
   font-weight: 800;
-  box-shadow: 0 0 22px -6px var(--magenta-glow), inset 0 0 12px -4px var(--magenta-glow);
+  box-shadow: 0 0 22px -6px var(--accent-glow), inset 0 0 12px -4px var(--accent-glow);
   transition:
     background-color 0.3s ease,
     color 0.3s ease,
@@ -47,7 +47,7 @@
 }
 
 .brand:hover .mark {
-  background: var(--magenta);
+  background: var(--accent);
   color: var(--black);
 }
 
@@ -82,8 +82,8 @@
   position: absolute;
   inset: auto var(--space-3) 2px;
   height: 2px;
-  background: var(--magenta);
-  box-shadow: 0 0 10px var(--magenta-glow);
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
   scale: 0 1;
   transform-origin: left;
   transition: scale 0.4s var(--ease-out);
@@ -126,53 +126,15 @@
 }
 
 .projectLink:hover {
-  border-color: var(--magenta);
+  border-color: var(--accent);
   color: var(--white);
-  box-shadow: 0 0 18px -4px var(--magenta-glow);
+  box-shadow: 0 0 18px -4px var(--accent-glow);
 }
 
 .projectLink[aria-current] {
-  border-color: var(--magenta);
-  background: var(--magenta);
+  border-color: var(--accent);
+  background: var(--accent);
   color: var(--black);
-}
-
-.motion {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 36px;
-  padding: var(--space-1) var(--space-3);
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: transparent;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  cursor: pointer;
-  transition:
-    border-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.motion:hover {
-  border-color: var(--magenta);
-  color: var(--white);
-}
-
-/* Pause bars while motion runs, a play triangle while paused */
-.motionIcon {
-  width: 10px;
-  height: 10px;
-  background: linear-gradient(90deg, var(--magenta) 0 35%, transparent 35% 65%, var(--magenta) 65%);
-}
-
-.motionIcon[data-on='false'] {
-  background: var(--magenta);
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
 /* ---------- Mobile menu ---------- */
@@ -246,7 +208,7 @@
     gap: var(--space-5);
     padding: var(--space-5) var(--space-5) var(--space-6);
     border-bottom: 1px solid var(--line);
-    background: rgb(5 5 7 / 0.96);
+    background: rgb(5 9 22 / 0.96);
   }
 
   .nav[data-open='true'] {
@@ -272,11 +234,6 @@
   .projectLink {
     width: 44px;
     height: 44px;
-  }
-
-  .motion {
-    align-self: flex-start;
-    min-height: 44px;
   }
 }
 

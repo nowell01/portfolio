@@ -93,7 +93,7 @@ export default function SnowPage() {
       <main id="main" className={styles.page}>
         <Hero />
 
-        {/* The body sits on fresh snow: a light theme with deeper magenta for contrast */}
+        {/* The body sits on fresh snow: a light theme with a deep blue accent */}
         <div className={styles.snowfield}>
           <div className="container">
             <div className={styles.intro}>

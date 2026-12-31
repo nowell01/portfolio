@@ -4,29 +4,6 @@ import { projects } from '../data/projects.js';
 import { useActiveSection } from '../hooks/useActiveSection.js';
 import styles from './SiteHeader.module.css';
 
-function MotionToggle() {
-  const [on, setOn] = useState(() => document.documentElement.dataset.motion !== 'off');
-
-  const toggle = () => {
-    const next = on ? 'off' : 'on';
-    document.documentElement.dataset.motion = next;
-    try {
-      localStorage.setItem('motion', next);
-    } catch {
-      /* storage blocked: the choice lasts for this page only */
-    }
-    setOn(!on);
-  };
-
-  // The label says what pressing does, so no aria-pressed (it would read as a pressed "Play")
-  return (
-    <button type="button" className={styles.motion} onClick={toggle}>
-      <span className={styles.motionIcon} data-on={on} aria-hidden="true" />
-      {on ? 'Pause motion' : 'Play motion'}
-    </button>
-  );
-}
-
 /**
  * Site header. On the home page the links jump to sections and highlight the
  * one in view; on a project page they lead back home, and the numbered
@@ -105,8 +82,6 @@ export default function SiteHeader({ current = 'home' }) {
               </li>
             ))}
           </ul>
-
-          <MotionToggle />
         </nav>
       </div>
     </header>

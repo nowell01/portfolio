@@ -83,9 +83,9 @@
   position: absolute;
   top: 96%;
   left: 0;
-  transform: scaleY(-0.55);
+  /* One property on purpose: the build merges a separate translate in the wrong order */
+  transform: translateY(55%) scaleY(-0.55);
   transform-origin: 50% 0;
-  translate: 0 55%;
   opacity: 0.3;
   filter: blur(1.5px);
   mask-image: linear-gradient(to top, #000 10%, transparent 75%);

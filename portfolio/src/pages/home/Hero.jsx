@@ -1,4 +1,4 @@
-import master_cv from '../../data/master_cv.pdf';
+import { asset } from '../../utils/asset.js';
 import { profile } from '../../data/profile.js';
 import { usePointerParallax } from '../../hooks/usePointer.js';
 import Boat from './Boat.jsx';
@@ -39,7 +39,7 @@ export default function Hero() {
                 ↓
               </span>
             </a>
-            <a className={`btn ${styles.ghost}`} href={master_cv} download="master_cv.pdf">
+            <a className={`btn ${styles.ghost}`} href={asset('Oleksandr_Novytskyi_Resume.pdf')} download>
               Download CV
             </a>
           </div>

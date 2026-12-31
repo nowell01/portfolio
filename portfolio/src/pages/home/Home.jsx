@@ -1,7 +1,7 @@
 import { SectionTitle } from '../../components/Content.jsx';
 import SiteFooter from '../../components/SiteFooter.jsx';
 import SiteHeader from '../../components/SiteHeader.jsx';
-import master_cv from '../../data/master_cv.pdf';
+import { asset } from '../../utils/asset.js';
 import { profile, skillGroups } from '../../data/profile.js';
 import { useCopyToClipboard } from '../../hooks/useCopyToClipboard.js';
 import Hero from './Hero.jsx';
@@ -101,7 +101,7 @@ function Contact() {
             </a>
           </li>
           <li>
-            <a className="btn" href={master_cv} download="master_cv.pdf">
+            <a className="btn" href={asset('Oleksandr_Novytskyi_Resume.pdf')} download>
               Download CV
             </a>
           </li>
